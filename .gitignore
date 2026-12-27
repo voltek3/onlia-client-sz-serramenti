@@ -1,0 +1,17 @@
+# Dipendenze e build (04-site)
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+coverage/
+
+# Variabili d'ambiente e segreti: mai nel repo
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

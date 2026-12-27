@@ -1,0 +1,302 @@
+{
+  "_note": "Template. Sostituisci i valori con quelli della direzione approvata. Nel codice usa solo questi token (esposti come CSS custom properties). Ogni coppia testo/sfondo deve rispettare WCAG AA.",
+  "schemaVersion": "1.0",
+  "color": {
+    "canvas": {
+      "value": "{{#______}}",
+      "cssVar": "--color-canvas",
+      "role": "fondo neutro principale"
+    },
+    "surface": {
+      "value": "{{#______}}",
+      "cssVar": "--color-surface",
+      "role": "superficie secondaria / card"
+    },
+    "border": {
+      "value": "{{#______}}",
+      "cssVar": "--color-border",
+      "role": "bordi e divisori discreti"
+    },
+    "ink": {
+      "value": "{{#______}}",
+      "cssVar": "--color-ink",
+      "role": "testo principale"
+    },
+    "inkMuted": {
+      "value": "{{#______}}",
+      "cssVar": "--color-ink-muted",
+      "role": "testo secondario / metadati"
+    },
+    "inkInverse": {
+      "value": "{{#______}}",
+      "cssVar": "--color-ink-inverse",
+      "role": "testo su fondo scuro o su brand"
+    },
+    "brand": {
+      "value": "{{#______}}",
+      "cssVar": "--color-brand",
+      "role": "colore reale del brand: CTA primarie, stati attivi"
+    },
+    "brandHover": {
+      "value": "{{#______}}",
+      "cssVar": "--color-brand-hover",
+      "role": "hover CTA"
+    },
+    "accent": {
+      "value": "{{#______}}",
+      "cssVar": "--color-accent",
+      "role": "accento usato con parsimonia"
+    },
+    "focus": {
+      "value": "{{#______}}",
+      "cssVar": "--color-focus",
+      "role": "anello :focus-visible"
+    },
+    "error": {
+      "value": "{{#______}}",
+      "cssVar": "--color-error",
+      "role": "errori form"
+    },
+    "success": {
+      "value": "{{#______}}",
+      "cssVar": "--color-success",
+      "role": "conferme form"
+    }
+  },
+  "contrastChecks": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "ratio": null,
+      "required": 4.5,
+      "pass": null
+    },
+    {
+      "foreground": "inkMuted",
+      "background": "canvas",
+      "ratio": null,
+      "required": 4.5,
+      "pass": null
+    },
+    {
+      "foreground": "inkInverse",
+      "background": "brand",
+      "ratio": null,
+      "required": 4.5,
+      "pass": null
+    }
+  ],
+  "typography": {
+    "_note": "Font self-hosted (next/font/local), file woff2 in 04-site con licenza verificata. Mai link a Google Fonts da CDN.",
+    "families": {
+      "display": {
+        "name": "{{Font display}}",
+        "cssVar": "--font-display",
+        "fallback": "{{fallback con metriche simili}}, sans-serif",
+        "weights": [
+          500,
+          600,
+          700
+        ],
+        "license": "{{OFL | licenza commerciale}}"
+      },
+      "body": {
+        "name": "{{Font testo}}",
+        "cssVar": "--font-body",
+        "fallback": "{{fallback}}, sans-serif",
+        "weights": [
+          400,
+          500,
+          600
+        ],
+        "license": "{{}}"
+      },
+      "mono": {
+        "name": "{{Font mono opzionale}}",
+        "cssVar": "--font-mono",
+        "fallback": "ui-monospace, monospace",
+        "weights": [
+          400
+        ],
+        "license": "{{}}"
+      }
+    },
+    "scale": {
+      "display": {
+        "cssVar": "--text-display",
+        "size": "clamp({{2.75rem}}, {{6vw}}, {{5.5rem}})",
+        "lineHeight": 1.02,
+        "letterSpacing": "-0.02em",
+        "family": "display"
+      },
+      "h1": {
+        "cssVar": "--text-h1",
+        "size": "clamp({{2.25rem}}, {{4.5vw}}, {{4rem}})",
+        "lineHeight": 1.08,
+        "letterSpacing": "-0.015em",
+        "family": "display"
+      },
+      "h2": {
+        "cssVar": "--text-h2",
+        "size": "clamp({{1.75rem}}, {{3vw}}, {{2.75rem}})",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.01em",
+        "family": "display"
+      },
+      "h3": {
+        "cssVar": "--text-h3",
+        "size": "clamp({{1.25rem}}, {{2vw}}, {{1.625rem}})",
+        "lineHeight": 1.25,
+        "letterSpacing": "0",
+        "family": "display"
+      },
+      "bodyLg": {
+        "cssVar": "--text-body-lg",
+        "size": "{{1.25rem}}",
+        "lineHeight": 1.55,
+        "letterSpacing": "0",
+        "family": "body"
+      },
+      "body": {
+        "cssVar": "--text-body",
+        "size": "{{1.0625rem}}",
+        "lineHeight": 1.6,
+        "letterSpacing": "0",
+        "family": "body"
+      },
+      "small": {
+        "cssVar": "--text-small",
+        "size": "{{0.875rem}}",
+        "lineHeight": 1.5,
+        "letterSpacing": "0",
+        "family": "body"
+      },
+      "label": {
+        "cssVar": "--text-label",
+        "size": "{{0.75rem}}",
+        "lineHeight": 1.3,
+        "letterSpacing": "0.08em",
+        "family": "body",
+        "transform": "uppercase"
+      }
+    },
+    "measure": {
+      "cssVar": "--measure",
+      "value": "{{60–72ch}}"
+    }
+  },
+  "spacing": {
+    "_note": "Griglia 4/8px.",
+    "3xs": {
+      "value": "0.25rem",
+      "cssVar": "--space-3xs"
+    },
+    "2xs": {
+      "value": "0.5rem",
+      "cssVar": "--space-2xs"
+    },
+    "xs": {
+      "value": "0.75rem",
+      "cssVar": "--space-xs"
+    },
+    "sm": {
+      "value": "1rem",
+      "cssVar": "--space-sm"
+    },
+    "md": {
+      "value": "1.5rem",
+      "cssVar": "--space-md"
+    },
+    "lg": {
+      "value": "2rem",
+      "cssVar": "--space-lg"
+    },
+    "xl": {
+      "value": "3rem",
+      "cssVar": "--space-xl"
+    },
+    "2xl": {
+      "value": "4rem",
+      "cssVar": "--space-2xl"
+    },
+    "3xl": {
+      "value": "6rem",
+      "cssVar": "--space-3xl"
+    },
+    "4xl": {
+      "value": "8rem",
+      "cssVar": "--space-4xl"
+    },
+    "sectionY": {
+      "value": "clamp({{4rem}}, {{10vw}}, {{9rem}})",
+      "cssVar": "--space-section-y"
+    },
+    "gutter": {
+      "value": "clamp({{1.25rem}}, {{4vw}}, {{4rem}})",
+      "cssVar": "--gutter"
+    },
+    "containerMax": {
+      "value": "{{1440px}}",
+      "cssVar": "--container-max"
+    }
+  },
+  "radii": {
+    "_note": "Deriva i raggi dalla geometria del logo (netti se il logo è rettilineo, morbidi se arrotondato).",
+    "none": {
+      "value": "0",
+      "cssVar": "--radius-none"
+    },
+    "sm": {
+      "value": "{{2px}}",
+      "cssVar": "--radius-sm"
+    },
+    "md": {
+      "value": "{{6px}}",
+      "cssVar": "--radius-md"
+    },
+    "lg": {
+      "value": "{{12px}}",
+      "cssVar": "--radius-lg"
+    },
+    "pill": {
+      "value": "999px",
+      "cssVar": "--radius-pill"
+    },
+    "signature": {
+      "value": "{{es. clip-path inclinato come il logo}}",
+      "cssVar": "--radius-signature"
+    }
+  },
+  "shadows": {
+    "none": {
+      "value": "none",
+      "cssVar": "--shadow-none"
+    },
+    "sm": {
+      "value": "{{0 1px 2px rgb(0 0 0 / 0.06)}}",
+      "cssVar": "--shadow-sm"
+    },
+    "md": {
+      "value": "{{0 8px 24px rgb(0 0 0 / 0.08)}}",
+      "cssVar": "--shadow-md"
+    },
+    "lg": {
+      "value": "{{0 24px 48px rgb(0 0 0 / 0.12)}}",
+      "cssVar": "--shadow-lg"
+    }
+  },
+  "layout": {
+    "breakpoints": {
+      "sm": "390px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1440px",
+      "3xl": "1920px"
+    },
+    "minTapTarget": "44px"
+  },
+  "motion": {
+    "ref": "motion-spec.json"
+  }
+}
