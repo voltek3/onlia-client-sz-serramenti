@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
   COMUNI_SERVITI,
   COMPANY,
@@ -12,7 +12,9 @@ import {
   SEDI,
 } from "@/data/site-data";
 
-const STORY_DURATION_MS = 5500;
+import { AnimatePresence, motion } from "motion/react";
+import { PhotoFrame } from "./HeroMotion";
+import { spring } from "./MotionProvider";
 
 function StarRow() {
   return (
@@ -54,7 +56,7 @@ export function MetodoSection() {
     if (!el) return;
     const card = el.children[idx] as HTMLElement | undefined;
     if (card) {
-      el.scrollTo({ left: card.offsetLeft - 20, behavior: "smooth" });
+      el.scrollTo({ left: card.offsetLeft - 20, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       setActiveSlide(idx);
     }
   };
@@ -66,14 +68,11 @@ export function MetodoSection() {
       aria-labelledby="metodo-title"
     >
       <div className="container">
-        <div className="sec-head" data-gsap="reveal">
-          <div className="sec-kicker">
-            Metodo SZ · Taglio Termico &amp; PosaClima
-          </div>
+        <div className="sec-head" data-reveal="reveal">
           <h2 id="metodo-title">
             Un buon serramento vale metà senza una posa qualificata.
           </h2>
-          <div className="arch-hairline" data-gsap="hairline" aria-hidden="true" />
+          <div className="arch-hairline" data-reveal="hairline" aria-hidden="true" />
           <p className="sec-sub">
             Il <strong>taglio termico</strong> separa fisicamente il metallo
             esterno da quello interno con barrette isolanti ad alta densità,
@@ -87,7 +86,7 @@ export function MetodoSection() {
           className="metodo-slider"
           id="metodoSlider"
           ref={sliderRef}
-          data-gsap="stagger"
+          data-reveal="stagger"
           onScroll={handleScroll}
           tabIndex={0}
           role="region"
@@ -122,7 +121,7 @@ export function MetodoSection() {
             href="/posaclima"
             className="mono text-xs uppercase tracking-wider text-[#FFE403] no-underline hover:underline"
           >
-            Approfondisci il Metodo SZ &amp; PosaClima →
+            Approfondisci il Metodo SZ &amp; PosaClima
           </Link>
         </div>
       </div>
@@ -132,52 +131,14 @@ export function MetodoSection() {
 
 /* SEZ. 3 — SEI LINEE TECNICHE (Mobile: IG Stories 100svh | Desktop: 6 Tab) */
 export function LineeSection() {
-  const [desktopIdx, setDesktopIdx] = useState(0);
-  const [storyIdx, setStoryIdx] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [index, setIndex] = useState(0);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
-  const startTimeRef = useRef<number>(0);
+  const active = PRODUCT_LINES[index];
 
-  const goStory = useCallback((nextIdx: number) => {
-    const wrapped =
-      ((nextIdx % PRODUCT_LINES.length) + PRODUCT_LINES.length) %
-      PRODUCT_LINES.length;
-    setStoryIdx(wrapped);
-    setProgress(0);
-    startTimeRef.current = performance.now();
-  }, []);
-
-  useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setProgress(100);
-      return;
-    }
-
-    let rafId = 0;
-    startTimeRef.current = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - startTimeRef.current;
-      const pct = Math.min(100, (elapsed / STORY_DURATION_MS) * 100);
-      setProgress(pct);
-      if (elapsed >= STORY_DURATION_MS) {
-        setStoryIdx((prev) => (prev + 1) % PRODUCT_LINES.length);
-        startTimeRef.current = now;
-        setProgress(0);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const activeStory = PRODUCT_LINES[storyIdx];
-  const activeDesk = PRODUCT_LINES[desktopIdx];
+  function select(next: number) {
+    setIndex((next + PRODUCT_LINES.length) % PRODUCT_LINES.length);
+  }
 
   return (
     <section
@@ -198,15 +159,15 @@ export function LineeSection() {
           const dx = e.changedTouches[0].clientX - touchStartX.current;
           const dy = e.changedTouches[0].clientY - touchStartY.current;
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-            if (dx < 0) goStory(storyIdx + 1);
-            else goStory(storyIdx - 1);
+            if (dx < 0) select(index + 1);
+            else select(index - 1);
           }
         }}
       >
-        <img
+        <motion.img key={active.imgMobile} initial={{ scale: 1.035 }} animate={{ scale: 1 }}
           className="story-slide-img"
-          src={activeStory.imgMobile}
-          alt={activeStory.imgAlt}
+          src={active.imgMobile}
+          alt={active.imgAlt}
           width={1080}
           height={1920}
           loading="lazy"
@@ -216,19 +177,7 @@ export function LineeSection() {
 
         <div className="story-progress" aria-hidden="true">
           {PRODUCT_LINES.map((line, i) => (
-            <div key={line.slug} className="story-seg">
-              <div
-                className="story-seg-fill"
-                style={{
-                  width:
-                    i < storyIdx
-                      ? "100%"
-                      : i === storyIdx
-                        ? `${progress}%`
-                        : "0%",
-                }}
-              />
-            </div>
+            <span key={line.slug} className={i <= index ? "filled" : ""} />
           ))}
         </div>
 
@@ -236,43 +185,41 @@ export function LineeSection() {
           <button
             type="button"
             aria-label="Linea precedente"
-            onClick={() => goStory(storyIdx - 1)}
+            onClick={() => select(index - 1)}
           />
           <button
             type="button"
             aria-label="Linea successiva"
-            onClick={() => goStory(storyIdx + 1)}
+            onClick={() => select(index + 1)}
           />
         </div>
 
-        <div className="story-caption">
-          <div className="story-brand">{activeStory.brand}</div>
-          <h2 className="story-title">{activeStory.title}</h2>
-          <p className="story-short">{activeStory.short}</p>
+        <motion.div key={active.slug} aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="story-caption">
+          <h2 className="story-title">{active.title}</h2>
+          <p className="story-short">{active.short}</p>
           <ul className="story-bullets">
-            {activeStory.bullets.map((b) => (
+            {active.bullets.map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
           <div className="story-caption-actions">
             <Link className="btn-sz btn-sz--sm" href="/contatti">
-              <span>{activeStory.storyCta}</span>
+              <span>{active.storyCta}</span>
             </Link>
             <Link
-              href={activeStory.route}
+              href={active.route}
               className="mono text-xs uppercase tracking-wider text-[#F5F3EE] underline underline-offset-4 py-2 px-1"
             >
               Scheda tecnica
             </Link>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* DESKTOP SELECTOR (6 tab puliti, ZERO barra gialla sul tab nero) */}
       <div className="linee-desktop">
         <div className="container">
-          <div className="sec-head" data-gsap="reveal">
-            <div className="sec-kicker">Gamma completa · 6 linee tecniche</div>
+          <div className="sec-head" data-reveal="reveal">
             <h2 id="linee-title">
               Sei linee tecniche per luce, silenzio e protezione.
             </h2>
@@ -284,54 +231,72 @@ export function LineeSection() {
             aria-label="Linee prodotto SZ Serramenti"
           >
             {PRODUCT_LINES.map((line, i) => (
-              <button
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={spring}
+                tabIndex={index === i ? 0 : -1}
+                aria-controls="line-details"
+                id={`tab-${line.slug}`}
+                onKeyDown={(event) => {
+                  const delta = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: PRODUCT_LINES.length - 1 - i };
+                  if (!Object.hasOwn(delta, event.key)) return;
+                  event.preventDefault();
+                  const next = (i + delta[event.key as keyof typeof delta] + PRODUCT_LINES.length) % PRODUCT_LINES.length;
+                  select(next);
+                  document.getElementById(`tab-${PRODUCT_LINES[next].slug}`)?.focus();
+                }}
                 key={line.slug}
                 type="button"
-                className={`line-tab ${desktopIdx === i ? "active" : ""}`}
+                className={`line-tab ${index === i ? "active" : ""}`}
                 role="tab"
-                aria-selected={desktopIdx === i}
-                onClick={() => setDesktopIdx(i)}
+                aria-selected={index === i}
+                onClick={() => select(i)}
               >
                 <small>{line.number}</small>
                 {line.tabLabel}
-              </button>
+                {index === i && <motion.span className="tab-rule" layoutId="product-rule" transition={spring} />}
+              </motion.button>
             ))}
           </div>
 
-          <div className="line-panel" role="tabpanel">
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={active.slug} className="line-panel" role="tabpanel"
+            id="line-details" aria-labelledby={`tab-${active.slug}`}
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}>
             <div>
-              <div className="line-panel-brand">{activeDesk.brand}</div>
-              <h3>{activeDesk.title}</h3>
-              <p>{activeDesk.desc}</p>
+              <h3>{active.title}</h3>
+              <p>{active.desc}</p>
               <ul>
-                {activeDesk.bullets.map((b) => (
+                {active.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
               </ul>
               <div className="flex flex-wrap items-center gap-5">
                 <Link className="btn-sz" href="/contatti">
-                  <span>{activeDesk.cta}</span>
+                  <span>{active.cta}</span>
                 </Link>
                 <Link
-                  href={activeDesk.route}
+                  href={active.route}
                   className="mono text-xs uppercase tracking-wider text-[#161A1D] underline underline-offset-4 hover:text-[#B80018]"
                 >
-                  Scheda tecnica completa →
+                  Scheda tecnica completa
                 </Link>
               </div>
             </div>
-            <div className="parallax-frame">
+            <PhotoFrame>
               <img
                 className="line-panel-photo"
-                data-gsap="parallax"
-                src={activeDesk.imgDesktop}
-                alt={activeDesk.imgAlt}
+
+                src={active.imgDesktop}
+                alt={active.imgAlt}
                 width={1600}
                 height={1200}
                 loading="lazy"
               />
-            </div>
-          </div>
+            </PhotoFrame>
+          </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
@@ -365,7 +330,7 @@ export function ReviewsSection() {
     if (!el) return;
     const card = el.children[idx] as HTMLElement | undefined;
     if (card) {
-      el.scrollTo({ left: card.offsetLeft - 20, behavior: "smooth" });
+      el.scrollTo({ left: card.offsetLeft - 20, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       setActiveSlide(idx);
     }
   };
@@ -379,7 +344,6 @@ export function ReviewsSection() {
       <div className="container">
         <div className="reviews-grid">
           <div>
-            <div className="sec-kicker">Recensioni pubbliche Google</div>
             <h2 id="recensioni-title">
               Cosa dicono i clienti di SZ Serramenti.
             </h2>
@@ -394,7 +358,7 @@ export function ReviewsSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Leggi tutte le recensioni su Google Maps →
+              Leggi tutte le recensioni su Google Maps
             </a>
           </div>
 
@@ -446,8 +410,7 @@ export function ShowroomSection() {
   return (
     <section id="sedi" className="sec sec--canvas" aria-labelledby="sedi-title">
       <div className="container">
-        <div className="sec-head" data-gsap="reveal">
-          <div className="sec-kicker">Due sedi in provincia di Treviso</div>
+        <div className="sec-head" data-reveal="reveal">
           <h2 id="sedi-title">Produzione a Giavera, showroom a Villorba.</h2>
           <p className="sec-sub">
             Vieni a toccare con mano profili, vetri, scuri e finiture dal vivo
@@ -476,7 +439,7 @@ export function ShowroomSection() {
           ))}
         </div>
 
-        <div className="sedi-grid" data-gsap="stagger">
+        <div className="sedi-grid" data-reveal="stagger">
           {SEDI.map((sede, idx) => (
             <article
               key={sede.id}
@@ -484,20 +447,19 @@ export function ShowroomSection() {
               id={`sede-${sede.id}`}
               role="tabpanel"
             >
-              <div className="parallax-frame">
+              <PhotoFrame>
                 <img
                   className="sede-photo"
-                  data-gsap="parallax"
+
                   src={sede.photo}
                   alt={sede.photoAlt}
                   width={1600}
                   height={1067}
                   loading="lazy"
                 />
-              </div>
+            </PhotoFrame>
               <div className="sede-body">
                 <div>
-                  <div className="sede-role">{sede.role}</div>
                   <h3>{sede.name}</h3>
                   <p className="sede-addr">{sede.description}</p>
                 </div>
@@ -529,7 +491,7 @@ export function ShowroomSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Apri su Maps →
+                      Apri su Maps
                     </a>
                   </div>
                 </div>
@@ -549,8 +511,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="sec sec--white" aria-labelledby="faq-title">
       <div className="container">
-        <div className="sec-head" data-gsap="reveal">
-          <div className="sec-kicker">Domande frequenti</div>
+        <div className="sec-head" data-reveal="reveal">
           <h2 id="faq-title">Risposte chiare prima del sopralluogo.</h2>
         </div>
 

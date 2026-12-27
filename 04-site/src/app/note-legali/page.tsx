@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,17 +23,17 @@ export default function NoteLegaliPage() {
           { name: "Note Legali", path: "/note-legali" },
         ])}
       />
-      <SiteHeader variant="solid" currentPath="/note-legali" />
+      <SiteHeader variant="overlay" currentPath="/note-legali" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/hero/hero-desktop.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Note Legali</span>
             </nav>
-            <div className="sec-kicker">Informazioni societarie ex art. 2250 c.c.</div>
             <h1>Note Legali</h1>
           </div>
         </section>

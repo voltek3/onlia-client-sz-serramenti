@@ -109,6 +109,7 @@ export function HomeQuickForm() {
             id={`${uid}-recapito`}
             name="recapito"
             type="text"
+            inputMode="tel"
             autoComplete="tel"
             className="form-input"
             aria-invalid={Boolean(errors.recapito)}
@@ -198,7 +199,7 @@ export function HomeQuickForm() {
       <div>
         <button type="submit" className="btn-sz" disabled={status === "submitting"}>
           <span>
-            {status === "submitting" ? "Invio in corso..." : "Invia richiesta →"}
+            {status === "submitting" ? "Invio in corso..." : "Invia richiesta"}
           </span>
         </button>
       </div>

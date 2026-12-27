@@ -1,5 +1,8 @@
 "use client";
 
+import { motion } from "motion/react";
+import { spring } from "./MotionProvider";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SEDI } from "@/data/site-data";
@@ -105,7 +108,10 @@ export function SiteHeader({
         onClick={() => setDrawerOpen(false)}
       />
 
-      <aside
+      <motion.aside
+        initial={false}
+        animate={{ x: drawerOpen ? "0%" : "100%", opacity: drawerOpen ? 1 : 0 }}
+        transition={spring}
         className={`mobile-drawer ${drawerOpen ? "is-open" : ""}`}
         id="mobileDrawer"
         aria-label="Menu di navigazione mobile"
@@ -154,7 +160,7 @@ export function SiteHeader({
             {SEDI[1].phoneDisplay}
           </a>
         </div>
-      </aside>
+      </motion.aside>
     </>
   );
 }

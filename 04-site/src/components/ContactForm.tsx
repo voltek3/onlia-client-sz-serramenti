@@ -107,6 +107,7 @@ export function ContactForm() {
             name="telefono"
             type="tel"
             required
+            inputMode="tel"
             autoComplete="tel"
             className="form-input"
             aria-invalid={Boolean(errors.telefono)}
@@ -127,6 +128,7 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            inputMode="email"
             autoComplete="email"
             className="form-input"
             aria-invalid={Boolean(errors.email)}
@@ -215,7 +217,7 @@ export function ContactForm() {
           <span>
             {status === "submitting"
               ? "Invio in corso..."
-              : "Invia richiesta di sopralluogo →"}
+              : "Invia richiesta di sopralluogo"}
           </span>
         </button>
       </div>

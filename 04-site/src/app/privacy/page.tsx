@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,17 +23,17 @@ export default function PrivacyPage() {
           { name: "Privacy Policy", path: "/privacy" },
         ])}
       />
-      <SiteHeader variant="solid" currentPath="/privacy" />
+      <SiteHeader variant="overlay" currentPath="/privacy" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/hero/hero-desktop.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Privacy Policy</span>
             </nav>
-            <div className="sec-kicker">Regolamento UE 2016/679 (GDPR)</div>
             <h1>Informativa sulla Privacy</h1>
           </div>
         </section>

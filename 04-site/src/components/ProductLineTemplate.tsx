@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -27,10 +28,11 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
       />
       {line.faqs.length > 0 && <JsonLd data={buildFaqJsonLd(line.faqs)} />}
 
-      <SiteHeader variant="solid" currentPath={line.route} />
+      <SiteHeader variant="overlay" currentPath={line.route} />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src={line.imgDesktop} mobile={line.imgMobile} alt={line.imgAlt} />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
@@ -39,9 +41,6 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
               <span aria-hidden="true">/</span>
               <span>{line.title}</span>
             </nav>
-            <div className="sec-kicker">
-              Linea {line.number} / 06 · {line.brand}
-            </div>
             <h1>{line.title}</h1>
             <p className="sec-sub">{line.longIntro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -52,27 +51,15 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
                 href="/showroom"
                 className="mono text-xs uppercase tracking-wider text-[#F5F3EE] underline underline-offset-4 hover:text-[#FFE403]"
               >
-                Vedi dal vivo in Showroom a Villorba →
+                Vedi dal vivo in Showroom a Villorba
               </Link>
             </div>
           </div>
         </section>
 
         <section className="sec sec--canvas">
-          <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 parallax-frame">
-              <img data-gsap="parallax"
-                src={line.imgDesktop}
-                alt={line.imgAlt}
-                width={1600}
-                height={1200}
-                className="w-full h-auto aspect-[4/3] object-cover border border-[#D9D5CC]"
-              />
-            </div>
-
-            <div className="lg:col-span-5 grid gap-8">
+          <div className="container grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start" data-reveal="stagger">
               <div>
-                <div className="sec-kicker">Punti di forza tecnici</div>
                 <h2 className="text-[28px] lg:text-[32px] mb-4">
                   Prestazioni e durata nel tempo.
                 </h2>
@@ -94,8 +81,9 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
                 </ul>
               </div>
 
-              <div className="bg-white border border-[#D9D5CC] p-6">
-                <div className="sec-kicker">Modelli e serie trattate</div>
+            <div className="grid gap-8">
+              <div className="border-b border-[#D9D5CC] pb-8">
+                <h2 className="text-xl mb-4">Modelli e serie trattate</h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0 m-0 text-sm text-[#161A1D]">
                   {line.models.map((m) => (
                     <li key={m} className="mono text-[13px]">
@@ -106,7 +94,7 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
               </div>
 
               <div>
-                <div className="sec-kicker">Ambiti di applicazione</div>
+                <h2 className="text-xl mb-4">Ambiti di applicazione</h2>
                 <ul className="space-y-2 list-disc pl-5 text-[#43494F]">
                   {line.applications.map((a) => (
                     <li key={a}>{a}</li>
@@ -122,10 +110,9 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
         <section className="sec sec--dark">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">Posa Qualificata PosaClima</div>
               <h2>Fornitura e posa diretta in provincia di Treviso.</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-gsap="stagger">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal="stagger">
               {METODO_PILLARS.map((p) => (
                 <article key={p.num} className="pillar-card">
                   <div className="pillar-num">{p.num}</div>
@@ -142,7 +129,6 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
           <section className="sec sec--white">
             <div className="container">
               <div className="sec-head">
-                <div className="sec-kicker">Domande frequenti · {line.title}</div>
                 <h2>Informazioni utili prima del sopralluogo.</h2>
               </div>
               <div className="faq-list">
@@ -166,27 +152,23 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
         <section className="sec sec--canvas">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">Altre linee SZ Serramenti</div>
               <h2>Esplora la gamma completa.</h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-gsap="stagger">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="stagger">
               {otherLines.map((other) => (
                 <Link
                   key={other.slug}
                   href={other.route}
-                  className="bg-white border border-[#D9D5CC] p-6 no-underline hover:border-[#161A1D] transition-colors flex flex-col justify-between gap-4"
+                  className="bg-white border border-[#D9D5CC] p-6 no-underline hover:border-[#161A1D] flex flex-col justify-between gap-4"
                 >
                   <div>
-                    <div className="mono text-xs text-[#5C636A] mb-2">
-                      {other.number} · {other.brand}
-                    </div>
                     <h3 className="text-xl text-[#161A1D] mb-2">
                       {other.title}
                     </h3>
                     <p className="text-sm text-[#43494F]">{other.short}</p>
                   </div>
                   <span className="mono text-xs uppercase tracking-wider text-[#B80018]">
-                    Apri scheda →
+                    Apri scheda
                   </span>
                 </Link>
               ))}

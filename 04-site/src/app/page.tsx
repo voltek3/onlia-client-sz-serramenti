@@ -1,5 +1,6 @@
+import { HeroFilm } from "@/components/HeroFilm";
 import Link from "next/link";
-import { HeroMotion } from "@/components/HeroMotion";
+import { PhotoFrame } from "@/components/HeroMotion";
 import {
   FaqSection,
   LineeSection,
@@ -25,58 +26,38 @@ export default function HomePage() {
       <SiteHeader variant="overlay" currentPath="/" />
 
       <main id="main-content">
-        {/* SEZ. 1 — HERO FULL-BLEED PULITO (picture AVIF/WebP 16:9 desktop + 9:16 mobile) */}
-        <section id="hero" className="hero">
-          <picture>
-            <source
-              media="(min-width: 768px)"
-              srcSet="/media/hero/hero-desktop.avif"
-              type="image/avif"
-            />
-            <source
-              media="(min-width: 768px)"
-              srcSet="/media/hero/hero-desktop.webp"
-              type="image/webp"
-            />
-            <source
-              media="(max-width: 767px)"
-              srcSet="/media/hero/hero-mobile.avif"
-              type="image/avif"
-            />
-            <source
-              media="(max-width: 767px)"
-              srcSet="/media/hero/hero-mobile.webp"
-              type="image/webp"
-            />
-            <img
-              className="hero-bg"
-              src="/media/hero/hero-desktop.webp"
-              alt="Serramenti e vetrate su misura SZ Serramenti in provincia di Treviso"
-              width={2560}
-              height={1440}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+        <section className="hero" id="hero">
+          <HeroFilm />
           <div className="hero-scrim" aria-hidden="true" />
           <div className="container">
-            <HeroMotion>
-              <h1>Serramenti su misura, posati a regola d’arte a Treviso.</h1>
+            <div className="hero-content">
+              <h1>
+                <span>Serramenti</span>{" "}
+                <span>su misura,</span>{" "}
+                <span>posati a regola d’arte a Treviso.</span>
+              </h1>
+              <Link className="btn-sz" href="#contatti">
+                <span>Richiedi sopralluogo</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="introduzione" className="container introduction">
+          <PhotoFrame>
+            <img src="/media/progetti/26.webp" alt="Vetrata in legno sul giardino" width="1200" height="800" loading="lazy" />
+          </PhotoFrame>
+          <div data-reveal="reveal">
               <p className="hero-lead">
                 Attivi dal 1983, con oltre 40 anni di esperienza a Giavera del
                 Montello e in provincia di Treviso. Infissi in PVC Oknoplast,
                 alluminio a taglio termico, alluminio-legno, scuri, blindati
                 Dierre e portoni garage con posa qualificata PosaClima.
               </p>
-              <Link className="btn-sz" href="#contatti">
-                <span>Richiedi sopralluogo →</span>
-              </Link>
-            </HeroMotion>
+            <Link href="/realizzazioni" className="archive-link">Realizzazioni</Link>
           </div>
         </section>
 
-        {/* SEZ. 2 — METODO SZ / POSACLIMA (Dark #161A1D, ZERO SVG blueprint) */}
         <MetodoSection />
 
         {/* SEZ. 3 — SEI LINEE TECNICHE (Mobile IG Stories 100svh | Desktop 6 Tab) */}
@@ -89,10 +70,7 @@ export default function HomePage() {
           aria-labelledby="partner-title"
         >
           <div className="container">
-            <div className="sec-head" data-gsap="reveal">
-              <div className="sec-kicker">
-                Partner ufficiali &amp; certificazioni
-              </div>
+            <div className="sec-head" data-reveal="reveal">
               <h2 id="partner-title">
                 Marchi certificati e posa qualificata.
               </h2>
@@ -102,8 +80,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="arch-hairline mb-8" data-gsap="hairline" aria-hidden="true" />
-            <div className="partners-grid" data-gsap="stagger">
+            <div className="arch-hairline mb-8" data-reveal="hairline" aria-hidden="true" />
+            <div className="partners-grid" data-reveal="stagger">
               {PARTNERS.map((partner) => (
                 <article
                   key={partner.id}
@@ -119,7 +97,6 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="partner-meta">
-                    <div className="partner-meta-role">{partner.role}</div>
                     <h3>{partner.name}</h3>
                     <p>{partner.description}</p>
                   </div>
@@ -135,13 +112,10 @@ export default function HomePage() {
         {/* SEZ. 6 — FASCIA NERA MARQUEE 11 REALTÀ B2B (#161A1D, loghi 2x bianchi) */}
         <section
           id="clienti-b2b"
-          className="sec sec--dark sec--b2b"
+          className="sec sec--white sec--b2b"
           aria-labelledby="b2b-title"
         >
-          <div className="container b2b-head" data-gsap="reveal">
-            <div className="sec-kicker">
-              Referenze aziendali &amp; industriali
-            </div>
+          <div className="container b2b-head" data-reveal="reveal">
             <h2 id="b2b-title">
               Realtà industriali e commerciali servite in provincia di Treviso.
             </h2>
@@ -158,7 +132,7 @@ export default function HomePage() {
                     <img
                       src={client.logo}
                       alt={client.name}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                     />
                   </div>
@@ -167,7 +141,7 @@ export default function HomePage() {
               <div className="marquee-group" aria-hidden="true">
                 {B2B_CLIENTS.map((client) => (
                   <div key={`dup-${client.name}`} className="b2b-item">
-                    <img src={client.logo} alt="" loading="eager" decoding="async" />
+                    <img src={client.logo} alt="" loading="lazy" decoding="async" />
                   </div>
                 ))}
               </div>

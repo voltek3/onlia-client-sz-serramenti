@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -27,17 +28,17 @@ export default function AziendaPage() {
         ])}
       />
 
-      <SiteHeader variant="solid" currentPath="/azienda" />
+      <SiteHeader variant="overlay" currentPath="/azienda" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/showroom/sede-giavera.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Chi Siamo</span>
             </nav>
-            <div className="sec-kicker">{COMPANY.legalName}</div>
             <h1>
               Produzione diretta, marchi certificati e un unico referente a
               Treviso.
@@ -53,7 +54,6 @@ export default function AziendaPage() {
         <section className="sec sec--canvas">
           <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 grid gap-5">
-              <div className="sec-kicker">Identità &amp; territorio</div>
               <h2>Due sedi fisiche per toccare con mano qualità e dettagli.</h2>
               <p className="text-[#43494F]">
                 <strong>{COMPANY.legalName}</strong> (P.IVA {COMPANY.vatNumber})
@@ -66,12 +66,13 @@ export default function AziendaPage() {
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link href="/showroom" className="btn-sz">
-                  <span>Orari e sedi →</span>
+                  <span>Orari e sedi</span>
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-6">
               <img
+                loading="lazy"
                 src="/media/showroom/showroom-villorba-main.webp"
                 alt="Showroom espositivo SZ Serramenti a Villorba"
                 width={1600}
@@ -85,7 +86,6 @@ export default function AziendaPage() {
         <section className="sec sec--white">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">Partner ufficiali</div>
               <h2>Solo produttori selezionati e posa qualificata.</h2>
             </div>
             <div className="partners-grid">
@@ -104,7 +104,6 @@ export default function AziendaPage() {
                     />
                   </div>
                   <div className="partner-meta">
-                    <div className="partner-meta-role">{partner.role}</div>
                     <h3>{partner.name}</h3>
                     <p>{partner.description}</p>
                   </div>
@@ -117,9 +116,6 @@ export default function AziendaPage() {
         <section className="sec sec--canvas">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">
-                Google Maps · {COMPANY.googleRating} / 5 ({COMPANY.googleReviewCount} recensioni)
-              </div>
               <h2>La parola ai nostri clienti.</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

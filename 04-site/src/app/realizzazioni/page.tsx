@@ -1,3 +1,5 @@
+import { ProjectGallery } from "@/components/Gallery";
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -23,19 +25,17 @@ export default function RealizzazioniPage() {
         ])}
       />
 
-      <SiteHeader variant="solid" currentPath="/realizzazioni" />
+      <SiteHeader variant="overlay" currentPath="/realizzazioni" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/progetti/18.webp" mobile="/media/progetti/19.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Realizzazioni</span>
             </nav>
-            <div className="sec-kicker">
-              Cantieri residenziali &amp; referenze B2B
-            </div>
             <h1>Progetti residenziali e forniture industriali a Treviso.</h1>
             <p className="sec-sub">
               Dalle ristrutturazioni di abitazioni private alle facciate
@@ -45,14 +45,15 @@ export default function RealizzazioniPage() {
           </div>
         </section>
 
+        <ProjectGallery />
+
         <section className="sec sec--canvas">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">Ambiti di intervento</div>
               <h2>Sei linee applicate su misura in cantiere.</h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-gsap="stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal="stagger">
               {PRODUCT_LINES.map((line) => (
                 <article
                   key={line.slug}
@@ -68,9 +69,6 @@ export default function RealizzazioniPage() {
                   />
                   <div className="p-6 flex flex-col justify-between flex-1 gap-4">
                     <div>
-                      <div className="mono text-xs uppercase tracking-wider text-[#5C636A] mb-2">
-                        {line.number} · {line.brand}
-                      </div>
                       <h3 className="text-xl mb-2">{line.title}</h3>
                       <p className="text-sm text-[#43494F]">{line.short}</p>
                     </div>
@@ -78,7 +76,7 @@ export default function RealizzazioniPage() {
                       href={line.route}
                       className="mono text-xs uppercase tracking-wider text-[#B80018] no-underline hover:underline"
                     >
-                      Vedi scheda tecnica →
+                      Vedi scheda tecnica
                     </Link>
                   </div>
                 </article>
@@ -87,12 +85,9 @@ export default function RealizzazioniPage() {
           </div>
         </section>
 
-        <section className="sec sec--dark">
+        <section className="sec sec--canvas">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">
-                Referenze aziendali &amp; industriali (B2B)
-              </div>
               <h2>
                 11 realtà industriali e commerciali servite sul territorio.
               </h2>
@@ -103,19 +98,18 @@ export default function RealizzazioniPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 items-center" data-gsap="stagger">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 items-center" data-reveal="stagger">
               {B2B_CLIENTS.map((client) => (
                 <div
                   key={client.name}
-                  className="border border-[rgba(245,243,238,0.14)] bg-[#20252A] p-6 flex items-center justify-center min-h-[112px]"
+                  className="bg-white p-3 min-w-0 flex items-center justify-center min-h-[112px]"
                 >
                   <img
                     src={client.logo}
                     alt={client.name}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    className="h-[54px] md:h-[68px] w-auto max-w-[200px] object-contain"
-                    style={{ filter: "brightness(0) invert(1)", opacity: 0.9 }}
+                    className="h-[54px] md:h-[68px] w-full max-w-[200px] object-contain"
                   />
                 </div>
               ))}
@@ -123,7 +117,7 @@ export default function RealizzazioniPage() {
 
             <div className="mt-12">
               <Link href="/contatti" className="btn-sz">
-                <span>Richiedi una consulenza per il tuo progetto →</span>
+                <span>Richiedi una consulenza per il tuo progetto</span>
               </Link>
             </div>
           </div>

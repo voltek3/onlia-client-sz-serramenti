@@ -5,6 +5,7 @@ import { ScrollChoreography } from "@/components/ScrollChoreography";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { SITE_URL } from "@/data/site-data";
 import "./globals.css";
+import "./editorial.css";
 
 const cabinetGrotesk = localFont({
   src: [

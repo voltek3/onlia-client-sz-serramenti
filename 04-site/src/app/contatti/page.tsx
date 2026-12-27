@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
@@ -28,19 +29,17 @@ export default function ContattiPage() {
         ])}
       />
 
-      <SiteHeader variant="solid" currentPath="/contatti" />
+      <SiteHeader variant="overlay" currentPath="/contatti" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/showroom/showroom-villorba-main.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Contatti</span>
             </nav>
-            <div className="sec-kicker">
-              Sopralluoghi &amp; Preventivi · Provincia di Treviso
-            </div>
             <h1>Parla con il nostro team tecnico.</h1>
             <p className="sec-sub">
               Chiamaci direttamente in sede o invia i dettagli del tuo
@@ -61,7 +60,6 @@ export default function ContattiPage() {
         <section className="sec sec--canvas">
           <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 bg-white border border-[#D9D5CC] p-7 lg:p-10">
-              <div className="sec-kicker">Richiesta sopralluogo / preventivo</div>
               <h2 className="text-2xl lg:text-3xl mb-6">
                 Compila i dati dell’intervento.
               </h2>
@@ -74,7 +72,6 @@ export default function ContattiPage() {
                   key={sede.id}
                   className="bg-white border border-[#D9D5CC] p-6"
                 >
-                  <div className="sede-role">{sede.role}</div>
                   <h3 className="text-xl mb-1">{sede.shortName}</h3>
                   <p className="text-sm text-[#43494F] mb-4">
                     {sede.street} – {sede.postalCode} {sede.city} ({sede.province})
@@ -106,16 +103,13 @@ export default function ContattiPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Apri su Maps →
+                      Apri su Maps
                     </a>
                   </div>
                 </article>
               ))}
 
               <div className="bg-[#161A1D] text-[#F5F3EE] p-6">
-                <div className="mono text-xs uppercase tracking-wider text-[#B5BDC4] mb-2">
-                  Email diretta
-                </div>
                 <a
                   href={`mailto:${COMPANY.email}`}
                   className="text-xl font-bold no-underline hover:text-[#FFE403]"

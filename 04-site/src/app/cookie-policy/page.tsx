@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,19 +23,17 @@ export default function CookiePolicyPage() {
           { name: "Cookie Policy", path: "/cookie-policy" },
         ])}
       />
-      <SiteHeader variant="solid" currentPath="/cookie-policy" />
+      <SiteHeader variant="overlay" currentPath="/cookie-policy" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/hero/hero-desktop.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Cookie Policy</span>
             </nav>
-            <div className="sec-kicker">
-              Architettura Cookieless · Conformità Garante Privacy
-            </div>
             <h1>Informativa sui Cookie</h1>
           </div>
         </section>

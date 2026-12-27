@@ -1,33 +1,21 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
+import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-export function HeroMotion({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(el.children, {
-        y: 16,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
+export function PhotoFrame({ children, hero = false }: { children: ReactNode; hero?: boolean }) {
+  const target = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target,
+    offset: hero ? ["start start", "end start"] : ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], hero ? ["0%", "6%"] : ["-2%", "2%"]);
   return (
-    <div ref={ref} className="hero-content">
-      {children}
+    <div ref={target} className={hero ? "hero-frame" : "parallax-frame"}>
+      <motion.div style={reduced ? undefined : { y, scale: hero ? 1 : 1.05 }}>
+        {children}
+      </motion.div>
     </div>
   );
 }

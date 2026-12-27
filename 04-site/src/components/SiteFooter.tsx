@@ -7,7 +7,6 @@ export function SiteFooter() {
     <footer id="contatti" className="footer-clean">
       <div className="container">
         <div className="footer-top">
-          <div className="sec-kicker">Contatto diretto · Provincia di Treviso</div>
           <h2>Parla direttamente con il nostro team tecnico.</h2>
 
           <div className="contacts-big-list">
@@ -73,7 +72,7 @@ export function SiteFooter() {
                   <li key={line.slug}>
                     <Link
                       href={line.route}
-                      className="no-underline hover:text-[#FFE403] transition-colors"
+                      className="no-underline hover:text-[#FFE403]"
                     >
                       {line.title}
                     </Link>
@@ -88,27 +87,27 @@ export function SiteFooter() {
               </div>
               <ul className="space-y-2 list-none p-0 m-0">
                 <li>
-                  <Link href="/posaclima" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/posaclima" className="no-underline hover:text-[#FFE403]">
                     Metodo SZ &amp; PosaClima
                   </Link>
                 </li>
                 <li>
-                  <Link href="/realizzazioni" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/realizzazioni" className="no-underline hover:text-[#FFE403]">
                     Realizzazioni &amp; Clienti B2B
                   </Link>
                 </li>
                 <li>
-                  <Link href="/azienda" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/azienda" className="no-underline hover:text-[#FFE403]">
                     Chi Siamo
                   </Link>
                 </li>
                 <li>
-                  <Link href="/showroom" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/showroom" className="no-underline hover:text-[#FFE403]">
                     Due Sedi &amp; Showroom
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contatti" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/contatti" className="no-underline hover:text-[#FFE403]">
                     Contatti &amp; Richiesta Sopralluogo
                   </Link>
                 </li>
@@ -121,17 +120,17 @@ export function SiteFooter() {
               </div>
               <ul className="space-y-2 list-none p-0 m-0">
                 <li>
-                  <Link href="/privacy" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/privacy" className="no-underline hover:text-[#FFE403]">
                     Privacy Policy (GDPR)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/cookie-policy" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/cookie-policy" className="no-underline hover:text-[#FFE403]">
                     Cookie Policy (Cookieless)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/note-legali" className="no-underline hover:text-[#FFE403] transition-colors">
+                  <Link href="/note-legali" className="no-underline hover:text-[#FFE403]">
                     Note Legali &amp; Dati Societari
                   </Link>
                 </li>
@@ -143,6 +142,7 @@ export function SiteFooter() {
         <div className="footer-bottom">
           <div className="footer-brand-row">
             <img
+              loading="lazy"
               src="/media/logos/logo-sz-dark.svg"
               alt="SZ Serramenti"
               width={110}

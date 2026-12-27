@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  basePath: process.env.SZ_PREVIEW_PATH || "",
   trailingSlash: false,
   poweredByHeader: false,
   images: {

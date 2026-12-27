@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -27,17 +28,17 @@ export default function ShowroomPage() {
         ])}
       />
 
-      <SiteHeader variant="solid" currentPath="/showroom" />
+      <SiteHeader variant="overlay" currentPath="/showroom" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/showroom/showroom-villorba-main.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Showroom e Sedi</span>
             </nav>
-            <div className="sec-kicker">Due sedi in provincia di Treviso</div>
             <h1>Produzione a Giavera, showroom espositivo a Villorba.</h1>
             <p className="sec-sub">
               Confronta dal vivo infissi in PVC Oknoplast, alluminio,
@@ -54,13 +55,14 @@ export default function ShowroomPage() {
         </section>
 
         <section className="sec sec--canvas">
-          <div className="container grid grid-cols-1 lg:grid-cols-2 gap-8" data-gsap="stagger">
+          <div className="container grid grid-cols-1 lg:grid-cols-2 gap-8" data-reveal="stagger">
             {SEDI.map((sede) => (
               <article
                 key={sede.id}
                 className="bg-white border border-[#D9D5CC] flex flex-col"
               >
                 <img
+                  loading="lazy"
                   src={sede.photo}
                   alt={sede.photoAlt}
                   width={1600}
@@ -69,7 +71,6 @@ export default function ShowroomPage() {
                 />
                 <div className="p-7 flex flex-col justify-between flex-1 gap-6">
                   <div>
-                    <div className="sede-role">{sede.role}</div>
                     <h2 className="text-2xl lg:text-3xl mb-2">{sede.name}</h2>
                     <p className="text-sm text-[#43494F]">{sede.description}</p>
                   </div>
@@ -108,7 +109,7 @@ export default function ShowroomPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Apri su Maps →
+                        Apri su Maps
                       </a>
                     </div>
                   </div>
@@ -121,7 +122,7 @@ export default function ShowroomPage() {
         <section className="sec sec--white">
           <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 parallax-frame">
-              <img data-gsap="parallax"
+              <img
                 src="/media/showroom/showroom-villorba-detail.webp"
                 alt="Dettaglio esposizione serramenti nello showroom SZ di Villorba"
                 width={1600}
@@ -131,7 +132,6 @@ export default function ShowroomPage() {
               />
             </div>
             <div className="lg:col-span-6 grid gap-4">
-              <div className="sec-kicker">Showroom Villorba · Via Roma, 170</div>
               <h2>Tocca con mano profili, vetri e maniglie.</h2>
               <p className="text-[#43494F]">
                 Nello showroom di Villorba puoi valutare finiture effetto legno,
@@ -141,7 +141,7 @@ export default function ShowroomPage() {
               </p>
               <div className="pt-2">
                 <Link href="/contatti" className="btn-sz">
-                  <span>Prenota un appuntamento →</span>
+                  <span>Prenota un appuntamento</span>
                 </Link>
               </div>
             </div>

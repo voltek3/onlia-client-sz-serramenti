@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,19 +40,17 @@ export default function PosaClimaPage() {
       />
       <JsonLd data={buildFaqJsonLd(POSA_FAQS)} />
 
-      <SiteHeader variant="solid" currentPath="/posaclima" />
+      <SiteHeader variant="overlay" currentPath="/posaclima" />
 
       <main id="main-content">
         <section className="page-hero">
+          <PagePhoto src="/media/showroom/showroom-villorba-detail.webp" />
           <div className="container">
             <nav className="breadcrumb" aria-label="Percorso di navigazione">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>Metodo SZ &amp; PosaClima</span>
             </nav>
-            <div className="sec-kicker">
-              Metodo SZ · Taglio Termico &amp; PosaClima
-            </div>
             <h1>Un buon serramento vale metà senza una posa qualificata.</h1>
             <p className="sec-sub">
               Il taglio termico interrompe il ponte termico nel profilo; la posa
@@ -65,7 +64,7 @@ export default function PosaClimaPage() {
             </p>
             <div className="mt-8">
               <Link href="/contatti" className="btn-sz">
-                <span>Richiedi un sopralluogo tecnico →</span>
+                <span>Richiedi un sopralluogo tecnico</span>
               </Link>
             </div>
           </div>
@@ -73,11 +72,10 @@ export default function PosaClimaPage() {
 
         <section className="sec sec--dark sec-metodo-stage">
           <div className="container">
-            <div className="sec-head" data-gsap="reveal">
-              <div className="sec-kicker">I 3 pilastri operativi</div>
+            <div className="sec-head" data-reveal="reveal">
               <h2>Come lavoriamo in cantiere in provincia di Treviso.</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-gsap="stagger">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal="stagger">
               {METODO_PILLARS.map((p) => (
                 <article key={p.num} className="pillar-card">
                   <div className="pillar-num">{p.num}</div>
@@ -92,7 +90,6 @@ export default function PosaClimaPage() {
         <section className="sec sec--canvas">
           <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 grid gap-5">
-              <div className="sec-kicker">Certificazione PosaClima</div>
               <h2>Sigillatura elastica e duratura del nodo di posa.</h2>
               <p className="text-[#43494F]">
                 Il sistema PosaClima sostituisce i vecchi riempimenti rigidi con
@@ -110,6 +107,7 @@ export default function PosaClimaPage() {
             </div>
             <div className="lg:col-span-6 bg-white border border-[#D9D5CC] p-10 flex flex-col items-center justify-center gap-6">
               <img
+                width={586} height={296} loading="lazy"
                 src="/media/logos/partner-posaclima.png"
                 alt="Certificazione PosaClima"
                 className="max-h-28 w-auto object-contain"
@@ -126,7 +124,6 @@ export default function PosaClimaPage() {
         <section className="sec sec--white">
           <div className="container">
             <div className="sec-head">
-              <div className="sec-kicker">Domande frequenti</div>
               <h2>Chiarimenti sulla posa qualificata.</h2>
             </div>
             <div className="faq-list">
