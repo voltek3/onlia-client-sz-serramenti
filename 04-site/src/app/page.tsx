@@ -1,6 +1,6 @@
 import { HeroFilm } from "@/components/HeroFilm";
 import Link from "next/link";
-import { PhotoFrame } from "@/components/HeroMotion";
+import { HistoryWindow } from "@/components/HistoryWindow";
 import {
   FaqSection,
   LineeSection,
@@ -34,7 +34,8 @@ export default function HomePage() {
               <h1>
                 <span>Serramenti</span>{" "}
                 <span>su misura,</span>{" "}
-                <span>posati a regola d’arte a Treviso.</span>
+                <span className="hero-craft">posati a regola d’arte</span>{" "}
+                <span>a Treviso.</span>
               </h1>
               <Link className="btn-sz" href="#contatti">
                 <span>Richiedi sopralluogo</span>
@@ -43,22 +44,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="introduzione" className="container introduction">
-          <PhotoFrame>
-            <img src="/media/progetti/26.webp" alt="Vetrata in legno sul giardino" width="1200" height="800" loading="lazy" />
-          </PhotoFrame>
-          <div data-reveal="reveal">
-              <p className="hero-lead">
-                Attivi dal 1983, con oltre 40 anni di esperienza a Giavera del
-                Montello e in provincia di Treviso. Infissi in PVC Oknoplast,
-                alluminio a taglio termico, alluminio-legno, scuri, blindati
-                Dierre e portoni garage con posa qualificata PosaClima.
-              </p>
-            <Link href="/realizzazioni" className="archive-link">Realizzazioni</Link>
-          </div>
-        </section>
-
-        <MetodoSection />
+        <HistoryWindow>
+          <MetodoSection />
+        </HistoryWindow>
 
         {/* SEZ. 3 — SEI LINEE TECNICHE (Mobile IG Stories 100svh | Desktop 6 Tab) */}
         <LineeSection />
