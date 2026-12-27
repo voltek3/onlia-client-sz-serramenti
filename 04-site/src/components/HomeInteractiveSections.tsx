@@ -1,5 +1,6 @@
 "use client";
 
+import { requestUrl } from "@/lib/contact";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import {
@@ -186,12 +187,12 @@ export function LineeSection() {
             type="button"
             aria-label="Linea precedente"
             onClick={() => select(index - 1)}
-          />
+          >Precedente</button>
           <button
             type="button"
             aria-label="Linea successiva"
             onClick={() => select(index + 1)}
-          />
+          >Successiva</button>
         </div>
 
         <motion.div key={active.slug} aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="story-caption">
@@ -203,7 +204,7 @@ export function LineeSection() {
             ))}
           </ul>
           <div className="story-caption-actions">
-            <Link className="btn-sz btn-sz--sm" href="/contatti">
+            <Link className="btn-sz btn-sz--sm" href={requestUrl(active.route)}>
               <span>{active.storyCta}</span>
             </Link>
             <Link
@@ -273,7 +274,7 @@ export function LineeSection() {
                 ))}
               </ul>
               <div className="flex flex-wrap items-center gap-5">
-                <Link className="btn-sz" href="/contatti">
+                <Link className="btn-sz" href={requestUrl(active.route)}>
                   <span>{active.cta}</span>
                 </Link>
                 <Link

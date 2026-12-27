@@ -59,7 +59,7 @@ export default function ContattiPage() {
 
         <section className="sec sec--canvas">
           <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 bg-white border border-[#D9D5CC] p-7 lg:p-10">
+            <div id="richiesta" className="lg:col-span-7 bg-white border border-[#D9D5CC] p-7 lg:p-10">
               <h2 className="text-2xl lg:text-3xl mb-6">
                 Compila i dati dell’intervento.
               </h2>

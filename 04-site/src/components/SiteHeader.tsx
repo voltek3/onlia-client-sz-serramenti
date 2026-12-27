@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { spring } from "./MotionProvider";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { SEDI } from "@/data/site-data";
 
 interface SiteHeaderProps {
@@ -27,15 +27,34 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const trigger = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLElement>(null);
   useEffect(() => {
-    document.body.style.overflow = drawerOpen ? "hidden" : "";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && drawerOpen) setDrawerOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
+    if (!drawerOpen) return;
+    const panel = drawer.current!;
+    const opener = trigger.current;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    panel.querySelector(".drawer-content")!.scrollTop = 0;
+    const items = panel.querySelectorAll<HTMLElement>("button,a");
+    const first = items[0], last = items[items.length-1];
+    first.focus({preventScroll:true});
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key !== "Tab") return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    const desktop = matchMedia("(min-width:1024px)");
+    const close = () => { if (desktop.matches) setDrawerOpen(false); };
+    desktop.addEventListener("change",close);
+    document.addEventListener("keydown",key);
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", onKeyDown);
+      root.style.overflow = previous;
+      desktop.removeEventListener("change",close);
+      document.removeEventListener("keydown",key);
+      opener?.focus({preventScroll:true});
     };
   }, [drawerOpen]);
 
@@ -76,7 +95,7 @@ export function SiteHeader({
 
           <button
             type="button"
-            className="menu-toggle"
+            ref={trigger} className="menu-toggle"
             aria-expanded={drawerOpen}
             aria-controls="mobileDrawer"
             aria-label={
@@ -108,7 +127,7 @@ export function SiteHeader({
         onClick={() => setDrawerOpen(false)}
       />
 
-      <motion.aside
+      <motion.aside ref={drawer} role="dialog" aria-modal="true"
         initial={false}
         animate={{ x: drawerOpen ? "0%" : "100%", opacity: drawerOpen ? 1 : 0 }}
         transition={spring}
@@ -136,6 +155,7 @@ export function SiteHeader({
           </button>
         </div>
 
+        <div className="drawer-content" data-lenis-prevent>
         <nav className="drawer-nav" aria-label="Menu mobile">
           {MAIN_NAV.map((item) => (
             <Link
@@ -159,6 +179,7 @@ export function SiteHeader({
           <a href={SEDI[1].phoneHref} tabIndex={drawerOpen ? 0 : -1}>
             {SEDI[1].phoneDisplay}
           </a>
+        </div>
         </div>
       </motion.aside>
     </>

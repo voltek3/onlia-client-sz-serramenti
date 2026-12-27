@@ -1,4 +1,5 @@
 import { PagePhoto } from "@/components/PagePhoto";
+import { requestUrl } from "@/lib/contact";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -44,7 +45,7 @@ export function ProductLineTemplate({ line }: { line: ProductLine }) {
             <h1>{line.title}</h1>
             <p className="sec-sub">{line.longIntro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href="/contatti" className="btn-sz">
+              <Link href={requestUrl(line.route)} className="btn-sz">
                 <span>{line.cta}</span>
               </Link>
               <Link

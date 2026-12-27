@@ -1,55 +1,18 @@
 import { NextResponse } from "next/server";
-
-const REQUEST_TYPES = new Set([
-  "Appuntamento in showroom",
-  "Sopralluogo e preventivo",
-  "Informazioni prodotti",
-  "Assistenza / Post-vendita",
-]);
+import { validate } from "@/lib/contact";
 
 export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as Record<string, unknown>;
-    const nome = String(body.nome ?? "").trim();
-    const email = String(body.email ?? "").trim();
-    const telefono = String(body.telefono ?? "").trim();
-    const comune = String(body.comune ?? "").trim();
-    const tipoRichiesta = String(body.tipoRichiesta ?? "").trim();
-    const privacy = Boolean(body.privacy);
-
-    const emailOk = email.length === 0 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const phoneOk = telefono.length === 0 || telefono.replace(/[^\d+]/g, "").length >= 6;
-    const hasContact = email.length > 0 || telefono.length > 0;
-    const tipoOk = tipoRichiesta.length === 0 || REQUEST_TYPES.has(tipoRichiesta);
-
-    if (
-      nome.length < 2 ||
-      comune.length < 2 ||
-      !privacy ||
-      !hasContact ||
-      !emailOk ||
-      !phoneOk ||
-      !tipoOk
-    ) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message:
-            "Compila correttamente tutti i campi obbligatori e accetta la Privacy Policy.",
-        },
-        { status: 400 }
-      );
-    }
-
-    return NextResponse.json({
-      ok: true,
-      message:
-        "Richiesta ricevuta correttamente. Il team tecnico SZ Serramenti ti ricontatterà negli orari di apertura (oppure chiamaci allo 0422 870488).",
-    });
-  } catch {
-    return NextResponse.json(
-      { ok: false, message: "Formato richiesta non valido." },
-      { status: 400 }
-    );
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return NextResponse.json({ok:false, message:"Formato richiesta non valido."}, {status:400});
   }
+  const errors = validate(data);
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ok:false, errors, message:"Controlla i campi evidenziati."}, {status:400});
+  }
+  // No delivery provider is connected. Never acknowledge a lead before durable acceptance.
+  return NextResponse.json({
+    ok:false,
+    message:"Richiesta non inviata. I dati restano nel modulo. Riprova più tardi o chiama lo 0422 870488."
+  }, {status:503});
 }
