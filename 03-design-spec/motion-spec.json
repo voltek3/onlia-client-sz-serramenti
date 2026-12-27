@@ -1,0 +1,74 @@
+{
+  "version": "3.0.0-gate-b-v3",
+  "archetype": "architectural-crisp",
+  "reducedMotionRespect": true,
+  "alwaysVisibleSSR": [
+    "#recensioni"
+  ],
+  "tokens": {
+    "easeOut": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "buttonMorphMs": 340,
+    "drawerMs": 260,
+    "storyTransitionMs": 260,
+    "showroomSwitchMs": 240,
+    "marqueeDurationSec": 34
+  },
+  "interactions": {
+    "ctaButtons": {
+      "rule": "skewX(-18deg) ONLY on CTA buttons (.btn-sz). Forbidden on photos, cards, tabs, badges, or containers.",
+      "mobileDefault": "skewX(-18deg)",
+      "desktopHover": "skewX(0deg), background #161A1D, color #FFFFFF, 340ms cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "mobileDrawer": {
+      "trigger": "#menuToggle (>= 44x44px, aria-expanded, aria-controls)",
+      "animation": "transform translateX(100% -> 0) + opacity 0 -> 1, 260ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "dismiss": [
+        "close button x",
+        "backdrop click",
+        "Escape key",
+        "section anchor click"
+      ]
+    },
+    "metodoSliderMobile": {
+      "selector": "#metodoSlider",
+      "type": "scroll-snap-type: x mandatory (84vw cards with next-card peek + synced indicator pills)",
+      "desktop": "3-column static grid"
+    },
+    "storiesMobile": {
+      "selector": "#storiesMobile",
+      "height": "100svh",
+      "autoAdvanceMs": 5500,
+      "navigation": [
+        "left/right tap zones",
+        "touch swipe L/R"
+      ],
+      "transition": "GPU cross-fade + micro-slide (transform + opacity, 260ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "textVisibility": "all text + 3 bullets visible by default (no Altro button, no Scorri cue)"
+    },
+    "reviewsSliderMobile": {
+      "selector": "#reviewsSlider",
+      "type": "scroll-snap-type: x mandatory (84vw cards with next-card peek + indicator pills)",
+      "ssrOpacity": 1
+    },
+    "b2bMarquee": {
+      "selector": "#clienti-b2b .marquee-track",
+      "surface": "#161A1D",
+      "direction": "left-to-right continuous linear (34s)",
+      "logoTreatment": "2x scale (68px desktop / 54px mobile), filter: brightness(0) invert(1), opacity 0.9",
+      "pauseOnHover": true,
+      "reducedMotionFallback": "static centered wrap, duplicate group hidden"
+    },
+    "showroomTabsMobile": {
+      "selector": ".sedi-tabs",
+      "layout": "50% / 50% side-by-side tabs (Giavera del Montello | Showroom Villorba, no 18deg skew)",
+      "transition": "sedeSwitch keyframe (translateX(10px -> 0) + opacity 0 -> 1, 240ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "desktop": "2 cards side-by-side"
+    },
+    "faqProgressiveDisclosure": {
+      "selector": "#faq",
+      "defaultVisible": 3,
+      "defaultOpen": 0,
+      "toggleButton": "#faqToggleBtn ('Vedi altro' -> reveals all 6 FAQs, toggles to 'Mostra meno')"
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.0",
+  "client": {
+    "slug": "sz-serramenti",
+    "displayName": "SZ Serramenti",
+    "sector": "Produzione, fornitura e posa qualificata serramenti, infissi, scuri, blindati e portoni garage",
+    "currentSite": "http://www.szserramenti.it/",
+    "languages": [
+      "it"
+    ]
+  },
+  "legal": {
+    "ragioneSociale": {
+      "value": "SZ di Scotton Mariano & C. S.n.c.",
+      "verified": true,
+      "source": "../01-raw-scrape/content-inventory.md#1"
+    },
+    "formaGiuridica": {
+      "value": "S.n.c. (Società in Nome Collettivo)",
+      "verified": true,
+      "source": "../01-raw-scrape/content-inventory.md#1",
+      "note": "Società di persone: capitale sociale non obbligatorio in footer ex art. 2250 c.c."
+    },
+    "partitaIva": {
+      "value": "01550170268",
+      "verified": true,
+      "source": "../01-raw-scrape/content-inventory.md#1"
+    },
+    "codiceFiscale": {
+      "value": null,
+      "verified": false,
+      "source": null
+    },
+    "rea": {
+      "value": null,
+      "verified": false,
+      "source": null
+    },
+    "capitaleSociale": {
+      "value": null,
+      "verified": false,
+      "source": null
+    },
+    "sedeLegale": {
+      "value": "Via Prà della Valle, 26 – 31040 Giavera del Montello (TV)",
+      "verified": true,
+      "source": "../01-raw-scrape/content-inventory.md#1"
+    },
+    "pec": {
+      "value": null,
+      "verified": false,
+      "source": null
+    }
+  },
+  "nap": {
+    "name": {
+      "value": "SZ Serramenti — SZ di Scotton Mariano & C. S.n.c.",
+      "verified": true,
+      "source": "../01-raw-scrape/content-inventory.md#1"
+    },
+    "addresses": [
+      {
+        "label": "Sede operativa e produzione (Giavera del Montello)",
+        "street": "Via Prà della Valle, 26",
+        "postalCode": "31040",
+        "city": "Giavera del Montello",
+        "province": "TV",
+        "country": "IT",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      },
+      {
+        "label": "Showroom (Villorba)",
+        "street": "Via Roma, 170",
+        "postalCode": "31020",
+        "city": "Villorba",
+        "province": "TV",
+        "country": "IT",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1",
+        "note": "Verificare frazione esatta con il cliente: il sito vecchio scrive sia 'Lancenigo di Villorba' sia 'Castrette di Villorba'."
+      }
+    ],
+    "phones": [
+      {
+        "label": "Sede Giavera del Montello",
+        "value": "+39 0422 870488",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      },
+      {
+        "label": "Showroom Villorba",
+        "value": "+39 0422 918879",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      },
+      {
+        "label": "Fax Giavera del Montello",
+        "value": "0422 871507",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      }
+    ],
+    "whatsapp": {
+      "value": null,
+      "verified": false,
+      "source": null
+    },
+    "emails": [
+      {
+        "label": "Principale",
+        "value": "info@szserramenti.it",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      }
+    ],
+    "openingHours": [
+      {
+        "days": "Sede Giavera — Lun–Ven",
+        "hours": "08:00–12:00, 14:30–18:00 (Sabato chiuso)",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      },
+      {
+        "days": "Showroom Villorba — Mar–Ven / Sab",
+        "hours": "Mar–Ven 16:00–19:00 · Sab 10:00–12:00 (Lunedì chiuso)",
+        "verified": true,
+        "source": "../01-raw-scrape/content-inventory.md#1"
+      }
+    ]
+  },
+  "social": {
+    "googleBusinessProfile": "https://www.google.com/maps/place/SZ+Serramenti+di+Scotton+Mariano+%26+C.+S.n.c./@45.7722469,12.195519,17z",
+    "googleBusinessProfileShowroom": "https://www.google.com/maps/place/S.Z.+Di+Scotton+Mariano+%26+C.+S.N.C./@45.7347871,12.2507415,17z",
+    "instagram": null,
+    "facebook": null,
+    "linkedin": null,
+    "youtube": null,
+    "tiktok": null,
+    "other": [
+      {
+        "label": "Video intervista esterna YouTube (PMI venete)",
+        "url": "https://www.youtube.com/watch?v=_yfnb9xwT9o"
+      }
+    ]
+  },
+  "brand": {
+    "logos": [
+      {
+        "file": "../01-raw-scrape/assets/logos/logo.png",
+        "variant": "principale-raster-legacy",
+        "format": "png",
+        "width": 300,
+        "height": 182,
+        "usage": "Riferimento per vettorializzazione SVG da parte di ONLIA Asset Studio"
+      },
+      {
+        "file": "../01-raw-scrape/assets/logos/oknoplast.png",
+        "variant": "partner-oknoplast",
+        "format": "png",
+        "usage": "Fascia partner ufficiali"
+      },
+      {
+        "file": "../01-raw-scrape/assets/logos/premium-partner-oknoplast.jpg",
+        "variant": "badge-oknoplast-premium",
+        "format": "jpg",
+        "usage": "Badge Premium Partner Oknoplast"
+      },
+      {
+        "file": "../01-raw-scrape/assets/logos/logo-spi.png",
+        "variant": "partner-spi",
+        "format": "png",
+        "usage": "Fascia partner ufficiali"
+      },
+      {
+        "file": "../01-raw-scrape/assets/logos/dierre.jpg",
+        "variant": "partner-dierre",
+        "format": "jpg",
+        "usage": "Fascia partner ufficiali"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/hero-home/posaclima.jpg",
+        "variant": "certificazione-posaclima",
+        "format": "jpg",
+        "usage": "Fascia certificazioni"
+      }
+    ],
+    "colors": [
+      {
+        "hex": "#FFE403",
+        "role": "Primario del logo (fondo badge parallelogramma)",
+        "source": "../01-raw-scrape/brand-identity.md"
+      },
+      {
+        "hex": "#E5011F",
+        "role": "Primario del logo (monogramma SZ)",
+        "source": "../01-raw-scrape/brand-identity.md"
+      },
+      {
+        "hex": "#111111",
+        "role": "Wordmark SERRAMENTI e testi ad alto contrasto",
+        "source": "../01-raw-scrape/brand-identity.md"
+      },
+      {
+        "hex": "#909090",
+        "role": "Filetto/neutro tecnico secondario",
+        "source": "../01-raw-scrape/brand-identity.md"
+      }
+    ],
+    "logoTypography": "Sans-serif geometrico/tecnico esteso maiuscolo (famiglia tipo Eurostile/Microgramma) con tracking ampio",
+    "logoGeometry": "Parallelogramma inclinato a destra (~18-20 gradi) con angoli leggermente smussati e filetto orizzontale",
+    "rebrandRequested": false
+  },
+  "assets": {
+    "photos": [
+      {
+        "file": "../01-raw-scrape/assets/photos/showroom/showroom1.jpg",
+        "tags": [
+          "showroom"
+        ],
+        "description": "Interno showroom Villorba con esposizione porte e serramenti",
+        "width": 1100,
+        "height": 820,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "sezione",
+        "altSuggested": "Showroom SZ Serramenti a Villorba con esposizione serramenti e porte",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/showroom/showroom2.jpg",
+        "tags": [
+          "showroom"
+        ],
+        "description": "Interno showroom Villorba vista corridoio espositivo",
+        "width": 1100,
+        "height": 820,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "galleria",
+        "altSuggested": "Esposizione serramenti nello showroom SZ Serramenti di Villorba",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/showroom/showroom6.jpg",
+        "tags": [
+          "showroom"
+        ],
+        "description": "Area espositiva finestre e finiture showroom Villorba",
+        "width": 1100,
+        "height": 820,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "galleria",
+        "altSuggested": "Dettaglio area espositiva showroom SZ Serramenti",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/showroom/showroom9.jpg",
+        "tags": [
+          "showroom"
+        ],
+        "description": "Vista esposizione porte e infissi showroom Villorba",
+        "width": 1100,
+        "height": 820,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "galleria",
+        "altSuggested": "Showroom SZ Serramenti Villorba finiture e profili",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni3.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione serramenti installati da SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Installazione serramenti su misura realizzata da SZ Serramenti",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni4.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione infissi residenziali SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Serramenti installati da SZ Serramenti in abitazione",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni8.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione serramenti esterni SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Lavoro realizzato da SZ Serramenti in provincia di Treviso",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni18.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione infissi su misura SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Infissi su misura installati da SZ Serramenti",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni20.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione serramenti e vetrate SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Vetrate e serramenti posati da SZ Serramenti",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/realizzazioni/realizzazioni22.jpg",
+        "tags": [
+          "lavoro-realizzato"
+        ],
+        "description": "Realizzazione serramenti residenziali SZ Serramenti",
+        "width": 1200,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "alta",
+        "use": "galleria",
+        "altSuggested": "Progetto serramenti realizzato da SZ Serramenti",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/hero-home/Squareline2.jpg",
+        "tags": [
+          "prodotto"
+        ],
+        "description": "Immagine catalogo Oknoplast serramenti in PVC",
+        "width": 1130,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "sezione",
+        "altSuggested": "Finestre in PVC ad alto isolamento termo-acustico",
+        "rights": "del cliente"
+      },
+      {
+        "file": "../01-raw-scrape/assets/photos/hero-home/HST_a_scomparsa_.jpg",
+        "tags": [
+          "prodotto"
+        ],
+        "description": "Alzante scorrevole HST a scomparsa",
+        "width": 1129,
+        "height": 800,
+        "orientation": "landscape",
+        "quality": "media",
+        "use": "sezione",
+        "altSuggested": "Sistema scorrevole alzante HST per grandi vetrate",
+        "rights": "del cliente"
+      }
+    ],
+    "missingAssets": [
+      "Logo SZ Serramenti in formato vettoriale SVG (versione colore su chiaro, su scuro, monocromatica)",
+      "Foto esterna sede operativa / officina Giavera del Montello",
+      "Foto esterna / insegna Showroom Villorba (Via Roma 170)",
+      "Foto reali del team e dei posatori qualificati PosaClima al lavoro",
+      "Hero visual ad alta risoluzione (>=1920px) e foto prodotto moderne coerenti per le 6 linee",
+      "Loghi partner e 11 referenze B2B scontornati/vettorializzati su fondo trasparente"
+    ]
+  },
+  "content": {
+    "services": [
+      {
+        "name": "Serramenti in PVC",
+        "summary": "Finestre, porte balcone, portoncini, sistemi scorrevoli PSK e HST, tapparelle e vetrocamere ad alto isolamento (Oknoplast Premium Partner).",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Serramenti in Alluminio e Facciate Continue",
+        "summary": "Infissi in alluminio a taglio termico (ALLCO.TEC 72, KS 130AT, TRIALL.CO 65/90TT), portoncini e facciate continue FX 50 / FX 65.",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Serramenti in Alluminio-Legno",
+        "summary": "Sistemi ibridi ALLCO.TEC W e KS 130 AW + linea SPI Finestre e Persiane.",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Scuri in PVC",
+        "summary": "Scuri esterni in PVC senza manutenzione (modelli S2, S3, S4, S6, S8).",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Portoncini Blindati e Porte Tagliafuoco",
+        "summary": "Porte blindate antieffrazione partner Dierre (Sentry, Single-Double) e porte tagliafuoco in legno.",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Portoni per Garage",
+        "summary": "Portoni sezionali e basculanti per garage (linee Freebox, Welcome, Stave).",
+        "source": "../01-raw-scrape/content-inventory.md#3"
+      },
+      {
+        "name": "Posa Qualificata PosaClima & Consulenza Showroom",
+        "summary": "Rilievo misure, consulenza dedicata in showroom a Villorba, installazione certificata PosaClima e assistenza post-vendita.",
+        "source": "../01-raw-scrape/content-inventory.md#2"
+      }
+    ],
+    "proof": {
+      "b2bClients": [
+        "Fassa Bortolo",
+        "Hilti",
+        "Electrolux",
+        "Faram",
+        "Grigolin",
+        "Baldassar",
+        "Cometal",
+        "Mion",
+        "Scandiuzzi",
+        "Bit Fox",
+        "Bingo"
+      ],
+      "partners": [
+        "Oknoplast (Premium Partner)",
+        "SPI Finestre e Persiane",
+        "Dierre"
+      ],
+      "certifications": [
+        "PosaClima"
+      ],
+      "gbpRatings": {
+        "giaveraDelMontello": {
+          "rating": 4.5,
+          "reviewCount": 17,
+          "checkedAt": "2026-12-26"
+        },
+        "villorba": {
+          "rating": 3.2,
+          "reviewCount": 5,
+          "checkedAt": "2026-12-26"
+        }
+      },
+      "testimonials": [
+        {
+          "author": "Alberto Dal Col",
+          "rating": 5,
+          "source": "Google Maps (Giavera del Montello)",
+          "text": "Azienda con grande esperienza. Sanno consigliare e trovano le migliori soluzioni per soddisfare le esigenze del cliente. Prodotti di alta qualità ad un prezzo davvero conveniente."
+        },
+        {
+          "author": "Greta Mazzochel",
+          "rating": 5,
+          "source": "Google Maps (Giavera del Montello)",
+          "text": "Molto disponibile tutto lo staff nelle varie fasi dell'acquisto e dell'installazione, buona anche l'assistenza dopo il montaggio. Ottimo rapporto qualità prezzo."
+        }
+      ]
+    },
+    "baselineAudit": {
+      "auditedAt": "2026-12-26",
+      "url": "http://www.szserramenti.it/",
+      "lighthouseMobile": {
+        "performance": 32,
+        "accessibility": 74,
+        "bestPractices": 74,
+        "seo": 75,
+        "fcp": "3.8 s",
+        "lcp": "21.1 s",
+        "tbt": "300 ms",
+        "cls": 0.486,
+        "si": "9.5 s",
+        "ttfb": "620 ms"
+      },
+      "lighthouseDesktop": {
+        "performance": 39,
+        "accessibility": 68,
+        "bestPractices": 74,
+        "seo": 75,
+        "fcp": "1.4 s",
+        "lcp": "5.1 s",
+        "tbt": "40 ms",
+        "cls": 2.397,
+        "si": "3.7 s",
+        "ttfb": "680 ms"
+      },
+      "httpsValid": false,
+      "sslNote": "Certificato condiviso webx.aruba.it scaduto il 2026-05-28",
+      "privacyPolicyGdprCompliant": false,
+      "cookieBannerCompliant": false,
+      "cookieStandardOnlia": "cookieless o vanilla-cookieconsent self-hosted (NO iubenda)"
+    },
+    "toneOfVoice": {
+      "adjectives": [
+        "concreto",
+        "tecnico-accessibile",
+        "affidabile",
+        "diretto"
+      ],
+      "address": "tu",
+      "avoid": [
+        "cliché vuoti ('i vostri sogni su misura')",
+        "promesse non verificabili",
+        "tono burocratico o alternanza tu/voi/Lei"
+      ],
+      "sampleSentences": [
+        "Produciamo e installiamo serramenti su misura in PVC, alluminio e legno-alluminio in provincia di Treviso, con posa qualificata PosaClima.",
+        "Passa nel nostro showroom a Villorba per toccare con mano profili, vetri e finiture prima del sopralluogo."
+      ]
+    }
+  },
+  "seo": {
+    "urlsToPreserve": [
+      "/"
+    ],
+    "redirectsFile": "redirects-301.csv",
+    "targetKeywords": [
+      "serramenti Treviso",
+      "infissi PVC Treviso",
+      "serramenti Giavera del Montello",
+      "showroom serramenti Villorba",
+      "finestre Oknoplast Treviso",
+      "portoncini blindati Dierre Treviso",
+      "posa qualificata PosaClima Treviso"
+    ],
+    "serviceArea": [
+      "Giavera del Montello",
+      "Villorba",
+      "Treviso",
+      "Provincia di Treviso"
+    ]
+  },
+  "openQuestions": [
+    "Qual è l'anno esatto di fondazione dell'azienda (per ricalcolare correttamente gli anni di attività invece del '30° anno' del 2015–2016)?",
+    "Quali sono il numero REA, il Codice Fiscale (se diverso dalla P.IVA 01550170268) e la PEC aziendale?",
+    "Per lo showroom di Via Roma 170 a Villorba, la frazione corretta da esporre è Lancenigo di Villorba o Castrette di Villorba?",
+    "Gli orari attuali di Giavera (Lun–Ven 08:00–12:00 / 14:30–18:00) e Villorba (Mar–Ven 16:00–19:00, Sab 10:00–12:00) sono ancora validi nel 2026/2027?",
+    "Esiste un numero WhatsApp Business aziendale da integrare nei contatti?",
+    "Il cliente ha accesso alle due schede Google Business Profile (soprattutto quella di Villorba con categoria errata e sito mancante) per bonificarle?"
+  ],
+  "preparedBy": "ONLIA Lead & Intel",
+  "preparedAt": "2026-12-26"
+}
