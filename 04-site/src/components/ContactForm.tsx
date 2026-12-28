@@ -1,13 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { validate, validLine } from "@/lib/contact";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { COMPANY, PRODUCT_LINES } from "@/data/site-data";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const pending = useRef(false);
+  const attempt = useRef({body:"", id:""});
+  const [linea, setLinea] = useState("");
+  useEffect(() => {
+    const read = () => {
+      const slug = new URLSearchParams(location.search).get("linea") || "";
+      setLinea(validLine(slug) ? slug : "");
+    };
+    read();
+    window.addEventListener("popstate",read);
+    return () => window.removeEventListener("popstate",read);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,16 +35,9 @@ export function ContactForm() {
     const messaggio = String(data.get("messaggio") ?? "").trim();
     const privacy = data.get("privacy") === "on";
 
-    const nextErrors: Record<string, string> = {};
-    if (nome.length < 2) nextErrors.nome = "Inserisci nome e cognome.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      nextErrors.email = "Inserisci un indirizzo email valido.";
-    if (telefono.length < 6)
-      nextErrors.telefono = "Inserisci un recapito telefonico valido.";
-    if (comune.length < 2)
-      nextErrors.comune = "Indica il comune dell’intervento.";
-    if (!privacy)
-      nextErrors.privacy = "È necessario confermare la lettura della Privacy Policy.";
+    if (pending.current) return;
+    const payload = {nome,email,telefono,comune,linea,messaggio,privacy};
+    const nextErrors = validate(payload);
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -42,21 +49,18 @@ export function ContactForm() {
     setStatus("submitting");
     setFeedback("");
 
+    pending.current = true;
     try {
+      const body = JSON.stringify(payload);
+      if (body !== attempt.current.body) attempt.current = {body, id:crypto.randomUUID()};
       const res = await fetch("/api/contatti", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome,
-          email,
-          telefono,
-          comune,
-          linea,
-          messaggio,
-          privacy,
-        }),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.id },
+        signal: AbortSignal.timeout(12000),
+        body,
       });
-      const json = (await res.json()) as { ok?: boolean; message?: string };
+      const json = await res.json();
+      if (json.errors) setErrors(json.errors);
       if (!res.ok || !json.ok) {
         setStatus("error");
         setFeedback(
@@ -71,16 +75,21 @@ export function ContactForm() {
           "Richiesta registrata. Ti ricontatteremo al più presto per concordare il sopralluogo."
       );
       form.reset();
+      setLinea("");
+      attempt.current = {body:"",id:""};
     } catch {
       setStatus("error");
       setFeedback(
         `Impossibile inviare il modulo in questo momento. Scrivici a ${COMPANY.email} o chiama lo 0422 870488.`
       );
+    } finally {
+      pending.current = false;
     }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+        <p className="text-sm">Invio online temporaneamente indisponibile. Per il sopralluogo chiama <a href="tel:+390422870488">0422 870488</a>.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="form-field">
           <label htmlFor="nome">Nome e Cognome *</label>
@@ -120,6 +129,7 @@ export function ContactForm() {
         </div>
       </div>
 
+        <p className="text-sm">Invio online temporaneamente indisponibile. Per il sopralluogo chiama <a href="tel:+390422870488">0422 870488</a>.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="form-field">
           <label htmlFor="email">Email *</label>
@@ -161,17 +171,18 @@ export function ContactForm() {
 
       <div className="form-field">
         <label htmlFor="linea">Linea di interesse</label>
-        <select id="linea" name="linea" className="form-input" defaultValue="">
+        <select id="linea" name="linea" className="form-input" value={linea} onChange={event => setLinea(event.target.value)}>
           <option value="">Seleziona una linea prodotto (opzionale)</option>
           {PRODUCT_LINES.map((l) => (
-            <option key={l.slug} value={l.title}>
+            <option key={l.slug} value={l.route.split("/").pop()}>
               {l.title} ({l.brand})
             </option>
           ))}
-          <option value="Facciate continue / B2B">
+          <option value="b2b">
             Facciate continue / Progetto aziendale B2B
           </option>
         </select>
+        {errors.linea && <span role="alert">{errors.linea}</span>}
       </div>
 
       <div className="form-field">

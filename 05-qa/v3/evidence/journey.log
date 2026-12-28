@@ -1,0 +1,14 @@
+serramenti-pvc PASS
+serramenti-alluminio PASS
+alluminio-legno PASS
+scuri-pvc PASS
+portoncini-blindati PASS
+portoni-garage PASS
+PASS A-B-A
+window 390 0 343
+window 390 0.5 640
+window 844 0.5 743
+window 390 1 1888
+window 390 0.5 640
+window 390 0 343
+PASS return

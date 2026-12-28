@@ -1,4 +1,5 @@
 # SZ Serramenti · Consegna V3
+> Candidato successivo b23d08e in revisione. Vedi [QA mobile](05-qa/v3/README.md). Il modulo ora restituisce 503 senza provider. Il recapito resta bloccante.
 
 La V3 si trova nel ramo [design/awwwards-v3](https://github.com/voltek3/onlia-client-sz-serramenti/tree/design/awwwards-v3). L’ultima revisione applicativa verificata è `61dc099`. Il ramo include anche questa documentazione e il [prompt operativo](PROMPT-VERCEL.md). La V2 rimane separata. Il push su GitHub e la pubblicazione su Vercel sono due operazioni distinte.
 

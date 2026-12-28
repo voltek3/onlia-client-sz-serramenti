@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HomeQuickForm } from "@/components/HomeQuickForm";
 import { COMUNI_SERVITI, COMPANY, PRODUCT_LINES, SEDI } from "@/data/site-data";
 
 export function SiteFooter() {
@@ -41,17 +40,6 @@ export function SiteFooter() {
                 {COMPANY.email}
               </a>
             </div>
-          </div>
-
-          <div className="home-quick-wrap">
-            <h3 className="home-quick-title">Preventivo rapido o appuntamento in showroom</h3>
-            <p className="home-quick-lead">
-              Lascia nome, un recapito e il comune. Puoi chiedere un appuntamento
-              in showroom, un sopralluogo e preventivo, informazioni sui prodotti
-              o assistenza post-vendita. Per detrazioni fiscali, Bonus Casa e
-              pratica ENEA indica il tipo di intervento nel messaggio.
-            </p>
-            <HomeQuickForm />
           </div>
 
           <p className="comuni-note">

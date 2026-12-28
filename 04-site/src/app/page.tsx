@@ -37,7 +37,7 @@ export default function HomePage() {
                 <span className="hero-craft">posati a regola d’arte</span>{" "}
                 <span>a Treviso.</span>
               </h1>
-              <Link className="btn-sz" href="#contatti">
+              <Link className="btn-sz" href="/contatti#richiesta">
                 <span>Richiedi sopralluogo</span>
               </Link>
             </div>

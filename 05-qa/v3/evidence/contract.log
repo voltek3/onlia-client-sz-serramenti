@@ -1,0 +1,5 @@
+PASS unknown slug, editable, duplicate submit, offline, retry key, payload retained
+PASS server validation
+PASS hero, back and forward
+PASS single swipe, vertical gesture
+PASS keyboard loop and escape
